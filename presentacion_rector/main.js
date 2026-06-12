@@ -164,20 +164,8 @@ const revealObserver = new IntersectionObserver(entries => {
 revealEls.forEach(el => revealObserver.observe(el));
 
 
-// ── SIDE NAV DOTS ─────────────────────────────────────────────────
+// ── SLIDES ────────────────────────────────────────────────────────
 const slides = document.querySelectorAll('[data-s]');
-const pips   = document.querySelectorAll('.nav-pip');
-
-const slideObserver = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      const idx = parseInt(e.target.dataset.s);
-      pips.forEach((p, i) => p.classList.toggle('on', i === idx));
-    }
-  });
-}, { threshold: 0.5 });
-
-slides.forEach(s => slideObserver.observe(s));
 
 
 // ── SCROLL INDICATOR ─────────────────────────────────────────────
@@ -208,7 +196,7 @@ function animateCursor() {
 animateCursor();
 
 // Expand over clickable elements
-const hoverTargets = 'a, button, .nav-pip, .step-row';
+const hoverTargets = 'a, button, .step-row';
 document.querySelectorAll(hoverTargets).forEach(el => {
   el.addEventListener('mouseenter', () => cursor.classList.add('expanded'));
   el.addEventListener('mouseleave', () => cursor.classList.remove('expanded'));
@@ -234,3 +222,28 @@ btnCta.addEventListener('mousemove', e => {
 btnCta.addEventListener('mouseleave', () => {
   btnCta.style.transform = 'translate(0, 0)';
 });
+
+
+// ── HORIZONTAL SLIDE NAVIGATION ───────────────────────────────────────
+const sliderEl = document.getElementById('slider');
+let currentSlide = 0;
+
+function goTo(idx) {
+  currentSlide = Math.max(0, Math.min(idx, slides.length - 1));
+  sliderEl.style.transform = `translateX(${-currentSlide * 100}vw)`;
+  slides[currentSlide].querySelectorAll('.reveal').forEach(el => el.classList.add('revealed'));
+
+  slides[currentSlide].querySelectorAll('.stat-count').forEach(el => {
+    if (!el.dataset.counted) {
+      el.dataset.counted = '1';
+      animateCounter(el);
+    }
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') goTo(currentSlide + 1);
+  if (e.key === 'ArrowLeft')  goTo(currentSlide - 1);
+});
+
+goTo(0);
