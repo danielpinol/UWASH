@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uwash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+
+
+  <!-- Perspective grid background -->
+  <canvas id="grid-canvas"></canvas>
+
+  <!-- Slide 1: Portada -->
+  <div class="slide" data-s="0">
+    <h1 class="hero-title reveal">Uwash</h1>
+    <p class="hero-tag">
+      <span id="typewriter"></span><span class="cursor-beam"></span>
+    </p>
+  </div>
+
+  <!-- Slide 2: Validación -->
+  <div class="slide slide2" data-s="1">
+
+    <p class="label reveal" style="font-size:clamp(1.1rem,2.2vw,1.4rem); letter-spacing:0.25em; margin-bottom:8px;">Validación de Mercado</p>
+    <p class="term-cmd reveal" style="transition-delay:.05s">encuesta · 31 personas respondieron</p>
+
+    <div class="stat-row">
+
+      <div class="stat-block reveal" style="transition-delay:.1s">
+        <span class="stat-var">wash_frequency</span>
+        <div class="stat-num">
+          <span class="stat-count" data-target="32">0</span><span class="stat-unit">%</span>
+        </div>
+        <span class="stat-desc">lava su auto solo<br>1 vez al mes</span>
+      </div>
+
+      <div class="stat-divider reveal" style="transition-delay:.2s"></div>
+
+      <div class="stat-block reveal" style="transition-delay:.3s">
+        <span class="stat-var">desired_frequency</span>
+        <div class="stat-num">
+          <span class="stat-count" data-target="45">0</span><span class="stat-unit">%</span>
+        </div>
+        <span class="stat-desc">quiere lavarlo<br>1× por semana o más</span>
+      </div>
+
+      <div class="stat-divider reveal" style="transition-delay:.4s"></div>
+
+      <div class="stat-block reveal" style="transition-delay:.5s">
+        <span class="stat-var">main_barrier</span>
+        <div class="stat-num">
+          <span class="stat-count" data-target="58">0</span><span class="stat-unit">%</span>
+        </div>
+        <span class="stat-desc">señala tiempo o pereza<br>como obstáculo</span>
+      </div>
+
+      <div class="stat-divider reveal" style="transition-delay:.6s"></div>
+
+      <div class="stat-block reveal" style="transition-delay:.7s">
+        <span class="stat-var">price_range</span>
+        <div class="stat-num">
+          <span class="stat-count" data-target="65">0</span><span class="stat-unit">%</span>
+        </div>
+        <span class="stat-desc">paga entre Q50<br>y Q100 por lavado</span>
+      </div>
+
+    </div>
+
+    <p class="term-out reveal" style="transition-delay:.85s">// no falta demanda — falta conveniencia.</p>
+
+  </div>
+
+  <!-- Slide 3: La Solución -->
+  <div class="slide slide3" data-s="2">
+    <p class="label reveal" style="font-size:clamp(1.1rem,2.2vw,1.4rem); letter-spacing:0.25em; margin-bottom:8px;">Modelo de Negocio</p>
+    <div class="step-flow">
+
+      <div class="step-card reveal" style="transition-delay:.1s">
+        <span class="step-n">01</span>
+        <p class="step-copy">Solicitas desde la app en 45 segundos</p>
+      </div>
+
+      <span class="step-sep reveal" style="transition-delay:.28s">→</span>
+
+      <div class="step-card reveal" style="transition-delay:.46s">
+        <span class="step-n">02</span>
+        <p class="step-copy">Vamos directamente a tu parqueo mientras estás en clase</p>
+      </div>
+
+      <span class="step-sep reveal" style="transition-delay:.64s">→</span>
+
+      <div class="step-card reveal" style="transition-delay:.82s">
+        <span class="step-n">03</span>
+        <p class="step-copy">Notificación cuando está listo + pago automático. Tú ni te moviste.</p>
+      </div>
+
+    </div>
+
+    <p class="competitive-edge reveal" style="transition-delay:.9s">
+      <span>// </span>Eliminamos el efectivo sin rastrear. Profesionalizamos un mercado informal.
+    </p>
+  </div>
+
+  <!-- Slide 4: Call to Action -->
+  <div class="slide slide4" data-s="3">
+    <p class="price-tag reveal">Desde Q70 · Paquetes disponibles</p>
+    <h2 class="cta-head reveal" style="transition-delay:.1s">Pruébalo.<br>Sin rodeos.</h2>
+    <button class="btn-solicitar reveal" style="transition-delay:.2s" id="btn-cta"
+      onclick="window.location.href='http://localhost:4200/solicitar-lavado'">
+      Solicitar Ahora <span class="btn-arr">→</span>
+    </button>
+  </div>
+
+  <!-- Side progress dots -->
+  <div class="nav-track">
+    <div class="nav-pip on"></div>
+    <div class="nav-pip"></div>
+    <div class="nav-pip"></div>
+    <div class="nav-pip"></div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator">
+    <span></span>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
